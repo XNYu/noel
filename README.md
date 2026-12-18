@@ -49,6 +49,10 @@ make run
 
 The first full build needs Xcode and Blender 5.3. `make logic-check` runs the tests without Blender or a desktop. Full build and art pipeline notes (Chinese) are in [docs/DEVELOPMENT.zh.md](docs/DEVELOPMENT.zh.md).
 
+## License
+
+Code is [MIT](LICENSE). Artwork and media (`Art/`, `site/img/`, `docs/*.gif`) are [CC BY-NC 4.0](LICENSE-ART): share and remix with credit, no commercial use.
+
 ## Credits
 
 One motion-reference gesture adapts a script from [desktop-cat](https://github.com/Sadat-Rakib/desktop-cat) (MIT). See [Tools/RhythmLicense.txt](Tools/RhythmLicense.txt).
