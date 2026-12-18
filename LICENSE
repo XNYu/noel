@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-Scope: this license covers the source code in this repository (Sources/,
-Tools/, site/*.html, Makefile and other build files). Artwork and media are
-licensed separately under CC BY-NC 4.0; see LICENSE-ART.
-
-Third-party code: Tools/RhythmLicense.txt lists code adapted from desktop-cat
-(MIT, Copyright (c) 2026 Mir Sadat Bin Rakib), which keeps its own notice.

@@ -9,12 +9,14 @@ This covers:
 - Art/ (paintings, textures, Blender scenes, meshes, icons, sounds)
 - site/img/ and site/favicon.png
 - docs/*.gif
-- the prebuilt shader libraries are code, not artwork, and fall under LICENSE
 
 You may share and adapt this material for non-commercial purposes, as long as
 you give credit ("Noël by XNYu, https://github.com/XNYu/noel") and indicate if
 changes were made. Commercial use, including selling the app or its artwork,
 needs separate permission.
+
+Source code (Sources/, Tools/, site/*.html, build files) is MIT; see LICENSE.
+Code adapted from desktop-cat (MIT) keeps its own notice in Tools/RhythmLicense.txt.
 
 The full legal code follows.
 
