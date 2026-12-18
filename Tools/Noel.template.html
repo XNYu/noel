@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="@face0@">
+<title>Noël · 想法手册</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f5;--ink:#262a25;--sub:#686b62;--line:#dedfd6;--panel:#fffefa;--tint:#f1efe7;--pine:#315746;--plum:#994536;--action:#243d32;--hover:#f0f2eb;--gold:#937030}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#1b201d;--ink:#f6f1e7;--sub:#b2b9ae;--line:#39443e;--panel:#222a25;--tint:#28312b;--pine:#afcfb7;--plum:#f7b2a3;--action:#345b48;--hover:#303c32;--gold:#d9b779}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;white-space:nowrap}
+button:hover{color:var(--pine)}button:active{transform:scale(.98)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.mono,small{font:12px/1.4 "SF Mono",Menlo,monospace;letter-spacing:.04em;color:var(--sub)}
+.wrap{width:min(1160px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.actions,.logo,.line,.filters,.stat,.labels,.row,footer{display:flex;align-items:center;gap:16px}
+header .wrap{height:80px;justify-content:space-between}
+.logo{gap:12px;color:var(--pine)}
+.wordmark{font:italic bold 34px/1 "Baskerville","Iowan Old Style",Georgia,serif;letter-spacing:-1px}
+.logo svg{width:36px;height:36px;stroke-width:1.65}
+.logo span{color:var(--sub);border-left:1px solid var(--line);padding-left:17px;letter-spacing:.14em;margin-left:6px;font-size:13px}
+.actions button,.primary,.plain{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 9px;border-radius:6px}
+.actions{gap:8px}
+.actions button:not(.primary):hover,.plain:hover{background:var(--hover)}
+button.primary{background:var(--action);color:#fffdfa;font-weight:600;padding:0 18px}
+button.primary:hover{background:#436852}
+main.wrap{display:grid;grid-template-columns:29% minmax(0,1fr);gap:6%;padding:42px 0 75px;align-items:start}
+aside{position:sticky;top:20px}
+figure{margin:0;position:relative;background:var(--tint);border-radius:9px;text-align:center;overflow:hidden;padding:19px 12px 22px}
+figure .mono{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.15em;margin:0 9px}
+#model{width:auto;max-width:100%;height:min(44vh,424px);object-fit:contain;display:block;margin:7px auto}
+figcaption{font-size:13px;font-weight:600;color:var(--pine)}
+#coats{display:flex;gap:12px;justify-content:center;margin:14px 0 4px}
+#coats button{width:45px;height:45px;border-radius:50%;border:2px solid transparent;padding:3px}
+#coats img{height:100%;width:100%;object-fit:cover;border-radius:50%}
+#coats [aria-pressed=true]{border-color:var(--pine)}
+#coats button:hover{border-color:var(--gold)}
+aside p{margin:15px 0;color:var(--sub);font-size:12px;line-height:1.85}
+aside strong{color:var(--pine)}
+.line{justify-content:space-between;align-items:baseline}
+h1{font-size:clamp(28px,3vw,38px);letter-spacing:-.04em;line-height:1.27;margin:0;font-weight:650}
+.stat{gap:8px;color:var(--sub);font-size:13px;align-items:baseline}
+.stat b{font-size:31px;color:var(--pine);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:3px;overflow:hidden;display:flex;gap:3px;margin:19px 0 12px}
+[data-s="已完成"]{--g:#3f7256;--fg:#28583c;--bg:#e2efe3}
+[data-s="进行中"]{--g:#4881a2;--fg:#225470;--bg:#e2eff6}
+[data-s="待体验"]{--g:#c89543;--fg:#835611;--bg:#fcf0d6}
+[data-s="待做"]{--g:#c1c4bd;--fg:#555950;--bg:#ebede7}
+[data-s="暂缓"]{--g:#b17e78;--fg:#833f38;--bg:#f6e6e3}
+.bar span{background:var(--g)}
+.labels{flex-wrap:wrap;gap:5px 19px}
+.labels button{font-size:12px;color:var(--sub);padding:4px 0;border-bottom:1px solid transparent}
+.labels button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.labels button:before{display:inline-block;content:"";width:8px;height:8px;background:var(--g);border-radius:50%;margin-right:6px}
+.filters{margin:26px 0 8px;gap:9px;flex-wrap:wrap}
+.filters select,.search input,dialog input,dialog textarea,dialog select{width:100%;border:1px solid var(--line);background:var(--panel);padding:9px 12px;min-height:42px;border-radius:6px}
+.filters select{width:auto;font-size:13px}
+.search{flex:1;min-width:125px;position:relative}
+.search input{padding-left:36px;font-size:13px}
+.search svg{position:absolute;left:12px;top:12px;color:var(--sub)}
+::placeholder{color:var(--sub)}
+#scope{display:flex;align-items:center;justify-content:space-between;margin:14px 0;color:var(--sub);font-size:12px}
+#scope button{color:var(--pine);text-decoration:underline;text-underline-offset:4px}
+.group{margin-bottom:23px}
+.groupTitle{display:flex;align-items:center;width:100%;text-align:left;min-height:52px;gap:12px;border-bottom:1px solid var(--line)}
+.groupTitle b{font-size:17px;font-weight:600}
+.groupTitle small:first-child{color:var(--plum)}
+.groupTitle svg{margin-left:auto}
+.groupTitle[aria-expanded=false] svg{transform:rotate(-90deg)}
+.row{gap:12px;border-bottom:1px solid var(--line);padding:0 5px}
+.row:hover{background:var(--hover)}
+.check{border:1.5px solid var(--sub);color:transparent;width:18px;height:18px;border-radius:5px;flex:none;display:grid;place-items:center}
+.check svg{width:14px;height:14px;stroke-width:2.6}
+.check:hover{border-color:var(--pine)}
+.check[aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+.edit{flex:1;min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:14px 0}
+.edit strong{font-weight:550;font-size:15px}
+.edit span{display:block;color:var(--sub);font-size:12px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mono{font-size:11px}
+.badge{color:var(--fg);background:var(--bg);font-size:12px;border-radius:5px;display:flex;align-items:center;position:relative}
+.badge select{appearance:none;background:none;min-width:82px;min-height:31px;border:0;padding:4px 22px 4px 10px;font-weight:600}
+.badge svg{width:13px;pointer-events:none;position:absolute;right:7px}
+option{color:var(--ink);background:var(--panel)}
+.empty{padding:46px 12px;text-align:center;color:var(--sub)}
+dialog{color:var(--ink);width:min(91vw,490px);background:var(--paper);padding:26px;border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:#14241e65}
+dialog h2{margin:0;font-size:21px}
+dialog .line{align-items:center}
+dialog label{display:block;font-size:13px;margin-top:17px;flex:1}
+dialog :is(input,textarea,select){display:block;margin-top:5px;font-size:15px}
+dialog textarea{resize:vertical}
+footer{justify-content:flex-end;margin-top:22px}
+#remove{margin-right:auto;color:var(--plum)}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--action);color:#fff;padding:11px 20px;border-radius:6px;max-width:90vw;width:max-content}
+#notice:empty{display:none}
+@media(prefers-reduced-motion:no-preference){@keyframes rise{from{opacity:0;transform:translateY(8px)}}figure,.intro,#list{animation:rise .35s ease-out both}#list{animation-delay:.09s}}
+@media(max-width:860px){main.wrap{gap:4%;grid-template-columns:28% minmax(0,1fr)}.filters select{padding-inline:6px}#coats{gap:3px}#coats button{width:38px;height:38px}.actions{gap:1px}.row{gap:9px}}
+@media(max-width:720px){
+  header .wrap{height:64px}.logo{gap:6px}.logo svg{width:30px}.logo span,.actions .backup span,.row .mono{display:none}
+  .wordmark{font-size:28px}button.primary{padding:0 12px;font-size:13px}.actions button.backup{min-width:36px}
+  main.wrap{display:flex;flex-direction:column;gap:25px;padding:20px 0 32px}aside,section{width:100%}aside{position:static}
+  figure{display:grid;grid-template-columns:37% 63%;align-items:center;padding:8px 10px}
+  #model{grid-column:1;grid-row:1/4;height:144px;margin:0 auto}figure .mono{margin:14px 0 0;justify-content:center}figure .mono span+span{display:none}
+  #coats{margin:0 0 10px;gap:2px}#coats button{width:min(10vw,40px);height:min(10vw,40px)}aside p{display:none}#saved{margin-top:10px}
+  .stat b{font-size:24px}.stat{font-size:12px}.labels{gap:2px 12px}.filters{margin-top:14px;gap:6px}
+  .filters select{flex:1;min-width:0}.search{flex-basis:100%}.row{padding:0;gap:9px}.edit strong{font-size:14px}
+  .groupTitle b{font-size:16px}.groupTitle{min-height:48px}.group{margin-bottom:13px}
+  .badge select{min-height:37px;min-width:75px}.check{width:20px;height:20px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="down" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+<symbol id="tick" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 4 6q6 1 10 6 6-2 12 0 4-5 10-6l-1 13Q42 34 20 35 0 34 5 19Z"/><path d="M9 23q3-3 7 0m8 0q4-3 7 0M17 28q3 2 3-2 0 4 3 2M15 13l2 4m4-5v4m5-3-2 4"/></svg><b class="wordmark">Noël</b><span>项目手册</span></div>
+  <div class="actions">
+    <button id="load" class="backup" aria-label="导入备份" title="导入备份"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span>导入</span></button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="export" class="backup" aria-label="导出备份" title="导出备份"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>导出</span></button>
+    <button id="add" class="primary"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>新增想法</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <aside>
+    <figure>
+      <div class="mono"><span>NOËL / MAC</span><span>2026.12</span></div>
+      <img id="model" width="520" height="781" alt="">
+      <figcaption id="caption" aria-live="polite"></figcaption>
+      <div id="coats" aria-label="预览猫咪花色"></div>
+    </figure>
+    <p><strong>本轮</strong>　猫咪动作和底座礼物。<br>点头像预览花色；桌面版右键可预览猫咪动作、切换花色和显示礼物。<br>音乐播放暂缓，当前发条只转动和亮灯。</p>
+    <div id="saved" class="mono" role="status"></div>
+  </aside>
+  <section>
+    <div class="intro">
+      <div class="line"><h1>想法清单</h1><div class="stat" id="total" aria-live="polite"></div></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="labels" id="labels" aria-label="按状态筛选"></div>
+      <div class="filters">
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="搜索想法或备注" placeholder="搜索想法或备注"></label>
+        <select id="phase" aria-label="按阶段筛选"></select>
+        <select id="topic" aria-label="按主题筛选"></select>
+      </div>
+      <div id="scope"><span id="count" aria-live="polite"></span><button id="clear">清除筛选</button></div>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+<form id="editor">
+  <div class="line"><h2 id="heading"></h2><button type="button" id="close" aria-label="关闭"><svg viewBox="0 0 20 20"><path d="m3 3 14 14M3 17 17 3"/></svg></button></div>
+  <label>想法<input id="title" required maxlength="100" autofocus></label>
+  <label>主题<select id="group"></select></label>
+  <div class="line"><label>阶段<select id="stage"></select></label><label>进度<select id="status"></select></label></div>
+  <label>备注与验收<textarea id="note" rows="4" maxlength="3000"></textarea></label>
+  <footer><button type="button" id="remove">删除想法</button><button type="button" class="plain" id="cancel">取消</button><button class="primary">保存</button></footer>
+</form></dialog>
+<div id="notice" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const statusNames = ["已完成","进行中","待体验","待做","暂缓"];
+const phases = ["本轮","基础","下一版","节日","以后"];
+const groups = ["吵不醒的猫","猫咪花色","挂件与拖动","桌面与办公室","上发条与音乐","十二天礼物","节日彩蛋与专注"];
+const seed = [
+  [
+    ["胸腹呼吸","约四秒一周期，轻轻起伏 2%，头和爪子贴住底座。"],
+    ["做梦时动耳朵、甩尾尖","每隔 20 到 60 秒随机动一次。"],
+    ["耳朵跟着光标转","鼠标靠近时轻轻转向它，移开复位。"],
+    ["摸猫，睁一只眼偷看","悬停半秒，无声地咕噜一下，再闭眼睡觉。"],
+    ["连续抚摸，翻肚皮","光标来回抚摸，或快速连点三次，露出肉垫再睡。"],
+    ["前爪捂脸","把脸埋进爪子，避开树枝。",3,2],
+    ["睡梦中踩奶","低概率的睡梦彩蛋。",3,4],
+    ["蝴蝶结动时耳朵跟着抖","让树和猫偶尔有一点呼应。",3,4],
+    ["桌面尺寸下的表情试手感","试试 256、384、512 三档，留意偷看和翻身是否自然。",2],
+    ["蜷缩睡觉","默认待机，做完动作后继续睡。"],
+    ["唤醒时打哈欠","收到 Mac 睡眠唤醒通知后抬头张嘴，露出小虎牙。"],
+    ["长时间静止后伸懒腰","约 5 分钟未操作摆件，伸出双爪、抬高尾巴。"],
+    ["随机舔爪洗脸","安静时约每 2 到 4 分钟随机触发，舔爪再擦脸。"],
+    ["悬停拨弄礼物","悬停 0.35 秒，左侧用前爪、右侧用尾巴，只有目标礼物摇摆。"],
+    ["可选底座礼物","左三右二，右键可隐藏，重启记住选择。"]
+  ],[
+    ["橘猫","保留原有虎斑和奶油色爪子。"],["三花猫","橘黑白不对称斑块。"],
+    ["黑猫","深色暗纹、浅色胡须和金色眼线。"],["奶牛猫","黑白花色，后腿藏一颗心。"],
+    ["花色菜单与记忆","模型模式右键换色，重开保留选择。"]
+  ],[
+    ["红球独立摆动","六颗球各自绕挂钩摆动，连续点击可以续力。"],
+    ["铃铛独立摆动","两只铃铛比球摆得快，约两秒后停稳。"],
+    ["只点到可见的挂件","使用当前角度的部件编号，树背面的球不会被误触。"],
+    ["拖动惯性与枝叶回弹","拖木底座或按 Option 拖动；树冠和下层枝叶略有延迟。"],
+    ["甩动时惊醒猫咪","快速甩动时瞪你一眼，随后继续睡。"],
+    ["点击与回弹手感确认","试试快速连点、轻拖和方向反转，是否有足够的重量感？",2],
+    ["雪花球效果","甩得够快才落一小阵雪，普通挪动不触发。",3,2],
+    ["灯串错相呼吸","打开灯串呼吸，每颗灯的亮度节奏错开。"]
+  ],[
+    ["Noël 与慵懒傲娇的猫","名字和性格已定，B 型：嫌你烦，但始终睡得着。",0,1],
+    ["Blender 三渲二和原画模式","360° 模型、透明背景与固定正面原画可切换。",0,1],
+    ["实时旋转和双击回正","手动接管、最短路径回正，适配 60 与 120 Hz。",0,1],
+    ["多屏移动和三档尺寸","位置记忆、重置到主屏、菜单找回。",0,1],
+    ["静音启动与减少动态效果","启动不旋转，系统偏好减少动态效果时停用自动动作。",0,0],
+    ["透明区域点击穿透","用下层窗口验证首次点击、透明边缘和钥匙孔。",3,2],
+    ["默认桌面层和会议隐藏","不强制置顶，菜单一键隐藏，保留找回方式。",3,2],
+    ["遮挡暂停与电池省电","完全遮挡时停绘制；使用电池时降低待机帧率。",3,2],
+    ["正式签名和公司电脑验证","目前仅本机签名，确认公证、安装渠道与目标架构。",3,2],
+    ["网页兜底","原生版无法分发时评估独立网页，不等同于这份清单。",3,4]
+  ],[
+    ["点发条转动","保留无声的机械转动。",0,1],
+    ["绕圈上弦与棘轮反馈","按住钥匙绕圈，整圈咔哒；逆转空走，最多三圈。",4,4],
+    ["松手倒转与补弦","每圈一个短句，播放中补弦不从头开始。",4,4],
+    ["《平安夜》逐音合成","AVAudioEngine 合成琴齿音，短起音和自然余响。",4,4],
+    ["最后四音渐慢","延长起音间隔，不改变音高。",4,4],
+    ["灯、铃、尾巴跟着节拍动","共享音符时间轴，可选演奏时转树。",4,4],
+    ["挂件五声音阶","每个球与铃铛对应一个音。",4,4],
+    ["铜扣声音开关","默认静音，菜单与铜扣同步。",4,4],
+    ["第二曲《O Tannenbaum》","自编轻快版本。",4,4]
+  ],[
+    ["拆礼物与自动挂饰","每天亲手拆一格，自动找到挂点。",3,3],
+    ["补挂、跨日和进度保存","允许补领往日礼物，不重复发放。",3,3],
+    ...["红色小袜子","拐杖糖","木质小雪人","金色小鱼","姜饼人","小手套","松果","雪花吊坠","迷你木马","猫爪挂饰","平安夜星光与雪","圣诞帽与专属寄语"]
+      .map((name,i)=>[`12/${i+14} · ${name}`,"十二格倒数日历的礼物提案。",3,3]),
+    ["给每位同事写一句话","一人一个本地配置，圣诞当天拆开卡片；不上传名单。",3,3]
+  ],[
+    ["按本地日期切换场景","24 日傍晚开始飘雪亮星，25 日猫戴帽；不自动出声。",3,3],
+    ["番茄钟模式","每圈五分钟，到点伸懒腰；声音功能暂缓。",3,4],
+    ["更多季节主题","保留同一只猫，替换节日装饰。",3,4]
+  ]
+];
+const initial = seed.flatMap((rows,g)=>rows.map(([title,note,s=0,p=0],i)=>({
+  id:`${g}-${i}`,title,note,group:groups[g],stage:phases[p],status:statusNames[s]
+})));
+const key="noel-ideas-v1";
+let ideas=initial.slice(), filter="", editing=null, timer;
+const collapsed=new Set();
+function notify(text){
+  $("notice").textContent=text;
+  clearTimeout(timer);timer=setTimeout(()=>$("notice").textContent="",3000);
+}
+function decode(text){
+  const data=JSON.parse(text);
+  const rows=data.ideas;
+  if(data.version!==1 || !Array.isArray(rows) || rows.length>3000 ||
+    !rows.every(r=>r && typeof r.id==="string" && r.id.length>0 && typeof r.title==="string" &&
+      r.title.trim() && r.title.length<=100 && typeof r.note==="string" && r.note.length<=3000 &&
+      groups.includes(r.group) && phases.includes(r.stage) && statusNames.includes(r.status)) ||
+    new Set(rows.map(r=>r.id)).size!==rows.length) throw Error("格式不匹配");
+  // Older backups predate the six new entries. Preserve customized and deleted rows.
+  if(!data.catActions){
+    const ids=new Set(rows.map(r=>r.id));
+    for(const r of initial.slice(9,15))if(!ids.has(r.id))rows.push(r);
+    const old=rows.find(r=>r.id==="0-4");
+    if(old?.title==="连点三次，不耐烦地偏头"){
+      old.title=initial[4].title;
+      if(old.note==="轻点先甩尾；连续点三次，偏头扭身再睡。")old.note=initial[4].note;
+    }
+  }
+  return rows;
+}
+function snapshot(){return JSON.stringify({version:1,catActions:true,ideas},null,2)}
+function save(){
+  try{
+    localStorage.setItem(key,snapshot());
+    $("saved").textContent="已保存在当前浏览器";
+  }catch{ $("saved").textContent="无法本地保存，请导出备份"; notify("请导出进度，关闭页面后修改可能丢失。") }
+  render();
+}
+try{
+  const stored=localStorage.getItem(key);
+  if(stored) ideas=decode(stored);
+  $("saved").textContent=stored?"已读取本地进度":"手动跟踪 · 仅保存在当前浏览器";
+}catch{ $("saved").textContent="本地进度不可读，请使用导入和导出"; }
+const art=["@tree0@","@tree1@","@tree2@","@tree3@"];
+const heads=["@face0@","@face1@","@face2@","@face3@"];
+const names=["橘猫","三花猫","黑猫","奶牛猫"];
+function preview(i){
+  $("model").src=art[i];$("model").alt="圣诞树下熟睡的"+names[i];
+  $("caption").textContent=names[i]+" · 慵懒傲娇型";
+  [...$("coats").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i));
+}
+names.forEach((name,i)=>{
+  const button=document.createElement("button");
+  button.title="预览"+name;button.setAttribute("aria-label",button.title);
+  const img=new Image();img.src=heads[i];img.alt="";
+  button.append(img);button.onclick=()=>preview(i);$("coats").append(button);
+});
+preview(0);
+function options(field,values,all){
+  if(all)field.add(new Option(all,""));
+  for(const v of values)field.add(new Option(v,v));
+}
+options($("phase"),phases,"全部阶段");options($("topic"),groups,"全部主题");
+options($("group"),groups);options($("stage"),phases);options($("status"),statusNames);
+const chevron='<svg aria-hidden="true"><use href="#down"/></svg>';
+function node(type,cls,text){
+  const el=document.createElement(type);el.className=cls;
+  if(text!==undefined)el.textContent=text;
+  return el;
+}
+function row(r){
+  const li=node("div","row"), check=node("button","check"), edit=node("button","edit");
+  check.innerHTML='<svg aria-hidden="true"><use href="#tick"/></svg>';
+  const done=r.status==="已完成";
+  check.setAttribute("aria-pressed",done);check.setAttribute("aria-label","完成："+r.title);
+  check.onclick=()=>{r.status=done?"待做":"已完成";save()};
+  edit.append(node("strong","",r.title),node("span","",r.note));edit.onclick=()=>openEditor(r);
+  const badge=node("div","badge");badge.dataset.s=r.status;
+  const field=node("select","");field.setAttribute("aria-label",r.title+"的状态");
+  options(field,statusNames);field.value=r.status;
+  field.onchange=()=>{r.status=field.value;save()};
+  badge.append(field);badge.insertAdjacentHTML("beforeend",chevron);
+  li.append(check,edit,node("span","mono",r.stage),badge);return li;
+}
+function render(){
+  const query=$("search").value.trim().toLowerCase();
+  const rows=ideas.filter(r=>(!$("phase").value||r.stage===$("phase").value)&&
+    (!$("topic").value||r.group===$("topic").value)&&
+    [r.title,r.note,r.group].some(v=>v.toLowerCase().includes(query)));
+  const visible=rows.filter(r=>!filter||r.status===filter);
+  const done=rows.filter(r=>r.status==="已完成").length;
+  $("total").replaceChildren(node("b","",rows.length?Math.round(100*done/rows.length)+"%":"0%"),`完成 ${done} / ${rows.length}`);
+  $("bar").replaceChildren();$("labels").replaceChildren();
+  for(const status of statusNames){
+    const n=rows.filter(r=>r.status===status).length;
+    if(n){const seg=node("span","");seg.dataset.s=status;seg.style.flex=n;$("bar").append(seg)}
+    const b=node("button","",`${status} ${n}`);b.dataset.s=status;b.setAttribute("aria-pressed",filter===status);
+    b.onclick=()=>{filter=filter===status?"":status;collapsed.clear();render()};$("labels").append(b);
+  }
+  $("count").textContent=`显示 ${visible.length} 条`+(filter?" · "+filter:"")+"　点标题编辑备注";
+  $("clear").hidden=!(filter||query||$("phase").value||$("topic").value);
+  $("list").replaceChildren();
+  if(!visible.length)$("list").append(node("p","empty","没有匹配的想法。试试清除筛选，或新增一条。"));
+  groups.forEach((g,index)=>{
+    const batch=visible.filter(r=>r.group===g);if(!batch.length)return;
+    const block=node("div","group"), head=node("button","groupTitle");
+    head.setAttribute("aria-expanded",!collapsed.has(g));
+    head.append(node("small","",String(index+1).padStart(2,"0")),node("b","",g),
+      node("small","",`${batch.filter(r=>r.status==="已完成").length}/${batch.length}`));
+    head.insertAdjacentHTML("beforeend",chevron);
+    head.onclick=()=>{if(collapsed.has(g))collapsed.delete(g);else collapsed.add(g);render()};
+    block.append(head);if(!collapsed.has(g))block.append(...batch.map(row));$("list").append(block);
+  });
+}
+function resetFilters(){
+  $("phase").value="";$("topic").value="";$("search").value="";filter="";collapsed.clear();
+}
+$("clear").onclick=()=>{resetFilters();render()};
+for(const id of ["search","topic","phase"])$(id).oninput=()=>{collapsed.clear();render()};
+function openEditor(r){
+  editing=r;$("heading").textContent=r?"编辑想法":"新增想法";
+  $("title").value=r?.title||"";$("note").value=r?.note||"";
+  $("status").value=r?.status||filter||"待做";$("stage").value=r?.stage||$("phase").value||"下一版";
+  $("group").value=r?.group||$("topic").value||groups[0];$("remove").hidden=!r;
+  $("dialog").showModal();
+}
+$("add").onclick=()=>openEditor(null);
+$("close").onclick=$("cancel").onclick=()=>$("dialog").close();
+$("editor").onsubmit=e=>{
+  e.preventDefault();
+  const title=$("title").value.trim();
+  if(!title){$("title").focus();return}
+  const r=editing||{id:crypto.randomUUID()};
+  Object.assign(r,{title,note:$("note").value.trim(),status:$("status").value,stage:$("stage").value,group:$("group").value});
+  if(!editing){ideas.unshift(r);resetFilters()}
+  collapsed.delete(r.group);$("dialog").close();save();
+  notify(editing?"修改已应用":"已添加到「"+r.group+"」");
+};
+$("remove").onclick=()=>{
+  if(editing&&confirm("删除这条想法？\n"+editing.title)){
+    ideas=ideas.filter(r=>r!==editing);$("dialog").close();save();
+  }
+};
+$("export").onclick=()=>{
+  const a=node("a","");a.href=URL.createObjectURL(new Blob([snapshot()],{type:"application/json"}));
+  a.download="Noel-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const file=$("file").files[0];if(!file)return;
+  try{
+    const next=decode(await file.text());
+    if(confirm(`用备份中的 ${next.length} 条想法替换当前清单？建议先导出当前进度。`)){
+      ideas=next;resetFilters();save();
+    }
+  }catch{notify("无法导入，请选择从 Noël 导出的 JSON 备份。")}
+  $("file").value="";
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noël · 树下的午觉</title>
+<style>
+:root{--paper:#fff7e6;--ink:#452a20;--pine:#214e3d;--red:#993916;--line:#ceb998}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 0,var(--paper),#f5e5c7);
+font:16px "PingFang SC","Hiragino Sans GB",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(950px,92vw,125svh);padding:24px 0}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font:500 clamp(25px,4vw,44px) "Songti SC",serif;margin:0;letter-spacing:.07em}
+h1 i{font:italic 1.2em Georgia,serif;color:var(--red);letter-spacing:-.05em;margin-right:.48em}
+button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px}
+button:focus-visible{outline:3px solid #ce6725;outline-offset:3px}
+.stage{position:relative;display:block;isolation:isolate;aspect-ratio:16/9;width:100%;padding:0;margin-top:16px;
+border-radius:24px 24px 0 0;overflow:hidden;background:var(--paper);cursor:grab}
+video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+video.live{opacity:1}
+progress{width:100%;height:5px;display:block;border:none;background:var(--line);accent-color:var(--red)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--red)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:16px 0;border-block:1px solid var(--line)}
+nav button{padding:13px 0;display:grid;gap:3px}
+nav small{font:italic 15px Georgia,serif;color:var(--red)}
+nav button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
+nav button[aria-pressed=true] small{color:#fbe3ae}
+nav button:hover:not([aria-pressed=true]){background:#eed7ad}
+footer,.bar{font-size:14px;color:#604232}
+.bar button,footer button{padding:0 12px;border:1px solid var(--line);border-radius:22px}
+#auto[aria-pressed=true]{color:var(--paper);background:var(--pine)}
+#status{font-weight:600;color:var(--pine)}
+@media(max-width:660px){nav{grid-template-columns:repeat(3,1fr)}header{align-items:start}
+main{width:93vw;padding:14px 0}.bar{width:100%}footer{font-size:13px}nav button{padding:9px 0}}
+</style>
+<main>
+<header>
+  <h1><i>Noël</i>树下的午觉</h1>
+  <div class="bar"><button id="auto" aria-pressed="false">随心活动</button><button id="pause">暂停</button></div>
+</header>
+<button class="stage" aria-label="摸摸猫咪，让它蹭脸"></button>
+<progress value="0" max="1" aria-label="动作进度"></progress>
+<nav aria-label="选择动作"></nav>
+<footer><span id="status" role="status"></span><span>点画面摸摸它 · 数字键 1–6 选动作</span></footer>
+</main>
+<script>
+const clips = /*CLIPS*/[];
+if(!clips.length){
+  document.querySelector("main").textContent = "这是制作模板，请打开 Preview/Cozy.html。";
+} else {
+const stage = document.querySelector(".stage"), nav = document.querySelector("nav");
+const auto = document.querySelector("#auto"), pause = document.querySelector("#pause");
+const statusLine = document.querySelector("#status"), progress = document.querySelector("progress");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let active = 0, random = !reduced.matches, asleep = 0, last = -1, stopped = true;
+const players = clips.map(({label,video,duration},i)=>{
+  const player = document.createElement("video");
+  player.muted = true;
+  player.playsInline = true;
+  player.preload = "auto";
+  player.src = "data:video/mp4;base64,"+video;
+  player.onended = ()=>{
+    if(i!==active || stopped) return;
+    if(!random){ stop(); return; }
+    if(active!==0 || --asleep>0){ play(0); return; }
+    const choices = [2,3,4,5].filter(index=>index!==last);
+    last = choices[Math.floor(Math.random()*choices.length)];
+    resetSleep();
+    play(last);
+  };
+  player.ontimeupdate = ()=>{ if(i===active) progress.value = player.currentTime/duration; };
+  player.onerror = ()=>{ if(i===active){stop();statusLine.textContent="视频无法播放，请使用支持 H.264 的浏览器。";} };
+  stage.append(player);
+  const button = document.createElement("button");
+  button.innerHTML = `<small>0${i+1} / ${duration}s</small>${label}`;
+  button.onclick = ()=>play(i);
+  nav.append(button);
+  return player;
+});
+function resetSleep(){ asleep = 1+Math.floor(Math.random()*3); }
+function update(){
+  auto.setAttribute("aria-pressed",random);
+  pause.textContent = stopped ? (players[active].ended?"重播":"播放") : "暂停";
+  players.forEach((v,i)=>{
+    v.classList.toggle("live",i===active);
+    nav.children[i].setAttribute("aria-pressed",i===active);
+  });
+  statusLine.textContent = `${clips[active].label} · ${random?"随心活动":"单段播放"}`;
+}
+function stop(){ stopped = true; players[active].pause(); update(); }
+function play(index,restart=true){
+  players[active].pause();
+  active = index;
+  const player = players[index];
+  if(restart || player.ended){ player.currentTime = 0; progress.value = 0; }
+  stopped = false;
+  update();
+  player.play().catch(error=>{ if(active===index && error.name!=="AbortError") stop(); });
+}
+stage.onclick = ()=>play(1);
+pause.onclick = ()=>stopped ? play(active,false) : stop();
+auto.onclick = ()=>{
+  random = !random;
+  resetSleep();
+  if(random && stopped) play(0); else update();
+};
+document.addEventListener("keydown",event=>{
+  if(!event.altKey && !event.metaKey && !event.ctrlKey && /^[1-6]$/.test(event.key)) play(Number(event.key)-1);
+});
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); });
+reduced.onchange = ()=>{ if(reduced.matches){random=false;stop();} };
+resetSleep();
+if(random) play(0); else update();
+}
+</script>
+</html>

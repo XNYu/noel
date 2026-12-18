@@ -1,0 +1,6 @@
+/build/
+/Xmas.app/
+/.noel-daily.json
+*.blend1
+.DS_Store
+__pycache__/

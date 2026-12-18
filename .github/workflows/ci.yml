@@ -1,0 +1,17 @@
+name: logic
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  logic:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Typecheck Swift sources
+        run: xcrun swiftc -swift-version 6 -typecheck Sources/*.swift
+
+      - name: Run GUI-free checks
+        run: make logic-check
