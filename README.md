@@ -5,8 +5,8 @@
 <p align="center">A cat who won't wake up, under a tiny tree on your Mac desktop.</p>
 
 <p align="center">
-  <a href="https://github.com/XNYu/noel/releases/latest/download/Noel-1.3.dmg"><b>Download Noël 1.3</b></a> ·
-  <a href="https://noel-landing-production.up.railway.app">Website</a>
+  <a href="https://github.com/XNYu/noel/releases/download/v1.4/Noel-1.4.dmg"><b>Download Noël 1.4</b></a> ·
+  <a href="https://noel.nan.it.com">Website</a>
 </p>
 
 ## What it does
@@ -18,13 +18,14 @@
 
 <p align="center"><img src="site/img/gifts-real.webp" width="560" alt="Gifts hung on the tree, with the gift tray beside it"></p>
 
-Four coats: Ginger, Calico, Black and Tuxedo.
+Right-click the tree and open **Cat → Coat** to choose Ginger, Calico, Black, Tuxedo or Brown Tabby & White.
 
 <p align="center">
-  <img src="site/img/coat0.webp" width="190" alt="Ginger">
-  <img src="site/img/coat1.webp" width="190" alt="Calico">
-  <img src="site/img/coat2.webp" width="190" alt="Black">
-  <img src="site/img/coat3.webp" width="190" alt="Tuxedo">
+  <img src="site/img/coat0.webp" width="150" alt="Ginger">
+  <img src="site/img/coat1.webp" width="150" alt="Calico">
+  <img src="site/img/coat2.webp" width="150" alt="Black">
+  <img src="site/img/coat3.webp" width="150" alt="Tuxedo">
+  <img src="site/img/coat4.webp" width="150" alt="Brown Tabby &amp; White">
 </p>
 
 - Drag the tree to spin it; double-click to face front.
@@ -34,7 +35,7 @@ Four coats: Ginger, Calico, Black and Tuxedo.
 
 ## Install
 
-1. Download [Noel-1.3.dmg](https://github.com/XNYu/noel/releases/latest/download/Noel-1.3.dmg) and drag **Noël** to Applications.
+1. Download [Noel-1.4.dmg](https://github.com/XNYu/noel/releases/download/v1.4/Noel-1.4.dmg) and drag **Noël** to Applications.
 2. If macOS blocks the first launch, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 Requires macOS 14 or later on Apple silicon.

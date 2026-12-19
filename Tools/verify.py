@@ -104,13 +104,13 @@ def verify_model():
     winding = np.abs(pixels - np.asarray(frame("Wound")))
     assert winding[825:910, 576:642].mean() > 10
     assert winding[290:350, 386:440].mean() > 1
-    coats = [frame(f"Coat{i}") for i in range(4)]
+    coats = [frame(f"Coat{i}") for i in range(5)]
     assert np.array_equal(pixels, np.asarray(coats[0]))
-    sheet = Image.new("RGB", (800, 500))
+    sheet = Image.new("RGB", (400 * len(coats), 250))
     for index, coat in enumerate(coats):
         assert np.array_equal(pixels[:650], np.asarray(coat)[:650])
         crop = coat.crop((140, 675, 540, 925))
-        sheet.paste(crop, (400*(index % 2), 250*(index // 2)))
+        sheet.paste(crop, (400 * index, 0))
         for other in coats[:index]:
             assert np.abs(np.asarray(coat, dtype=int)[720:815, 240:470] -
                           np.asarray(other)[720:815, 240:470]).mean() > 10
@@ -121,7 +121,7 @@ def verify_model():
     assert swing[745:800, 235:341].mean() < .1
     fling = np.abs(pixels - np.asarray(frame("Fling")))
     assert fling[50:150].mean() > 2 and fling[950:970].mean() < .1
-    print("Four coats, independent bell and bauble, drag and pinned base passed")
+    print("Five coats, independent bell and bauble, drag and pinned base passed")
     front.save(PROOF / "Noel.png")
     design = Image.open(ROOT / "Art/Front.jpg")
     pair(design, front, "DesignVsModel.png")

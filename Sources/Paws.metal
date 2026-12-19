@@ -195,6 +195,17 @@ PawsSurface pawsSurface(uint id, device const PawsTag *tags, constant Pose &pose
         }
     }
     p += tuck;
+    if (!parcelPart && uint(pose.turn.w) == BrownTabby) {
+        // Lengthen between the shoulders and hips. Carry the face and its
+        // ink together, and keep the paws and tail seated on the lid.
+        float trunk = smoothstep(22.,125.,rest.position.x);
+        p.x += 9*trunk-4;
+        float slim = smoothstep(22.,60.,rest.position.x)*smoothstep(243.,275.,rest.position.z);
+        float2 scale = 1-slim*float2(.045,.04);
+        float2 pivot = float2(-160,243);
+        p.yz = pivot+(p.yz-pivot)*scale;
+        n.yz /= scale;
+    }
     p.z -= 510;
     p.xy = spin(p.xy,pose.turn.x);
     n.xy = spin(n.xy,pose.turn.x);
@@ -252,6 +263,46 @@ float pawsBrush(float3 p, uint part) {
     return noise(flow*float2(.64,.12))+.48*noise(flow*float2(1.1,.27))-.74;
 }
 
+// Work in the sleeping mesh's coordinates so the markings follow the
+// skin through a yawn, a tail swish and a turn of the tree.
+float3 brownTabby(PawsSurface s, float brush) {
+    float3 p = s.rest;
+    float3 white = float3(1,.971,.91);
+    float3 brown = float3(.48,.36,.27);
+    float3 espresso = float3(.207,.166,.158);
+    float fleck = 5*brush + 3*(noise(p.xz*.15)-.5);
+    float stripe = smoothstep(.22,.78,s.band+.25*brush);
+    float bib = 0;
+    if (s.part == catTail || s.part == catTailTip) {
+        float rings = smoothstep(.2,.8,s.plain+.25*brush);
+        float tip = 1-smoothstep(163.,213.,p.z);
+        return mix(mix(float3(.315,.243,.22),espresso,rings),float3(.15,.126,.136),tip);
+    }
+    if (s.part == catFace) {
+        // Same eye midpoint and roll as FrontFit.py. The blaze narrows
+        // off centre and the tabby extends farther down the left cheek.
+        float2 q = spin(p.xz-float2(-37.7,274.2),-.29);
+        float blaze = 39 - 1.56*abs(q.x+3-.12*q.y);
+        float cheek = mix(-10.,4.,smoothstep(-30.,20.,q.x))-.18*max(abs(q.x)-35,0.);
+        bib = 1-smoothstep(-2.,2.,q.y-max(blaze,cheek)-fleck);
+        bib *= 1-smoothstep(-178.,-152.,p.y);
+        bib = max(bib,1-smoothstep(-22.,-17.,q.y-fleck));
+    } else if (s.part == catLeftEar || s.part == catRightEar) {
+        float inner = 1-smoothstep(.105,.23,s.pigment.g-s.pigment.b);
+        float3 ear = mix(brown,espresso,smoothstep(288.,318.,p.z));
+        return mix(ear,float3(1,.675,.59),inner);
+    } else if (s.part == catLeftPaw || s.part == catRightPaw) {
+        bib = 1;
+    } else {
+        float chest = 1-smoothstep(29.,36.,p.x+.71*(p.z-270)+fleck);
+        bib = max(chest,smoothstep(.25,.65,s.milk+.18*brush));
+        stripe = max(stripe,s.plain*smoothstep(.1,.55,cos((p.x+.35*(p.z-216)+80)*.185)+.3*brush));
+    }
+    float mantle = smoothstep(265.,332.,p.z+fleck);
+    float3 fur = mix(brown,espresso,.52*mantle+.48*stripe);
+    return mix(fur,white,bib);
+}
+
 // The decal lines at the end of the mesh draw with their own pipeline, the
 // only one that discards, so the skin keeps the GPU's hidden-surface removal.
 constant bool pawsLines [[function_constant(0)]];
@@ -278,7 +329,10 @@ fragment Pixel pawsFragment(PawsSurface s [[stage_in]], depth2d<float> shadow [[
         bool contour = all(abs(colour-float3(88,42,10)/255) < .002);
         bool face = s.part == catFace || s.part == catLeftEyelid || s.part == catRightEyelid;
         bool dark = coat == Black || (coat == Tuxedo && face && s.milk < .5);
-        if (contour && (coat == Black || coat == Tuxedo)) colour = float3(.155,.072,.052);
+        if (coat == BrownTabby && s.part != catMouth) {
+            if (colour.r > .8) colour = float3(.97,.57,.54);
+            else colour = float3(.15,.087,.068);
+        } else if (contour && (coat == Black || coat == Tuxedo)) colour = float3(.155,.072,.052);
         else if (dark && colour.r < .32 && s.part != catMouth) colour = float3(1,.85,.64);
         return {float4(colour,.5),s.part};
     }
@@ -322,7 +376,9 @@ fragment Pixel pawsFragment(PawsSurface s [[stage_in]], depth2d<float> shadow [[
         float ring = cos(2*M_PI_F*(p.x+.35*(p.z-216)+80)/34)+.3*brush;
         colour = mix(colour,float3(.81,.39,.09),smoothstep(.05,.3,ring-1.2*(1-s.plain)));
     }
-    if (coat != Orange) {
+    if (coat == BrownTabby) {
+        colour = brownTabby(s,brush);
+    } else if (coat != Orange) {
         float3 dark = float3(.23,.205,.262)*(.86+.20*colour.g);
         float3 ivory = float3(1,.923,.805);
         // The calico's head patch runs on into the near ear's base: left to
@@ -407,12 +463,12 @@ fragment Pixel pawsFragment(PawsSurface s [[stage_in]], depth2d<float> shadow [[
     float bare = flat || tail ? 0. : max(1-keep,hidden);
     if (bare > 0) {
         float cream = max(smoothstep(.42,.56,colour.b),hidden*facingFront(pose))*(1-pad);
-        colour = mix(colour,float3(1,.875,.65),bare*cream);
+        if (coat != BrownTabby) colour = mix(colour,float3(1,.875,.65),bare*cream);
         cel = mix(cel,.90+.09*smoothstep(.34,.70,light),bare);
     }
     // The brush stands in for hair strokes wherever the drawing has none,
     // a little stronger where a pose stretches the drawing away.
-    colour *= cel+(flat ? .09 : .035+.045*(1-keep))*brush*(1-drawn);
+    colour *= cel+(flat || coat == BrownTabby ? .09 : .035+.045*(1-keep))*brush*(1-drawn);
     colour *= 1-(flat ? .39*smoothstep(.46,.88,1-dot(n,eye)) : .16*(1-max(s.quiet,bare))*smoothstep(.6,.92,1-dot(n,eye)));
     // Off the tail, skin the pose carries round to face the desktop without
     // stretching it is the fold under the yawning cheeks.

@@ -1,4 +1,4 @@
-"""Pack the four rendered coats into a portable, offline progress journal."""
+"""Pack the rendered coats into a portable, offline progress journal."""
 
 from base64 import b64encode
 from io import BytesIO
@@ -9,7 +9,7 @@ from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 page = (root / "Tools/Noel.template.html").read_text()
-for i in range(4):
+for i in range(5):
     image = Image.open(root / f"build/Coat{i}.png")
     for name, region, width in [("tree", image, 520), ("face", image.crop((208, 678, 377, 847)), 100)]:
         asset = BytesIO()

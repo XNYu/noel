@@ -1,5 +1,5 @@
 enum Coat: Int, CaseIterable {
-    case orange = 0, calico, black, tuxedo
+    case orange = 0, calico, black, tuxedo, brownTabby
 
     var title: String {
         switch self {
@@ -7,6 +7,7 @@ enum Coat: Int, CaseIterable {
         case .calico: return "Calico"
         case .black: return "Black"
         case .tuxedo: return "Tuxedo"
+        case .brownTabby: return "Brown Tabby & White"
         }
     }
 }

@@ -145,9 +145,9 @@ img,video{display:block;max-width:100%}
 @keyframes zz{50%{transform:translateY(-6px)}}
 
 /* coats */
-.coats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.coats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .coat{margin:0;border:4px ridge var(--silver);background:#ffffcc;padding:6px 4px 4px;text-align:center}
-.coat:nth-child(2){background:#ccffff}.coat:nth-child(3){background:#ffccff}.coat:nth-child(4){background:#ccffcc}
+.coat:nth-child(2){background:#ccffff}.coat:nth-child(3){background:#ffccff}.coat:nth-child(4){background:#ccffcc}.coat:nth-child(5){background:#ffddbb}
 .coat img{width:100%;height:auto;aspect-ratio:480/300}
 .coat figcaption{font:bold 18px/1.2 "Comic Sans MS","Chalkboard SE",cursive;color:#000080;padding:2px 0}
 
@@ -214,6 +214,7 @@ img,video{display:block;max-width:100%}
   .giftstat{gap:6px;flex-wrap:nowrap}
   .r-cat{grid-template-columns:1fr}
   .coats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coat:last-child{grid-column:1 / -1;width:min(100%,320px);justify-self:center}
   .r-snow{grid-template-columns:1fr}
   .snowvid{width:min(240px,100%);margin:0 auto}
   .tricks{grid-template-columns:1fr}
@@ -238,7 +239,7 @@ img,video{display:block;max-width:100%}
 </head>
 <body id="top">
 
-<div class="marq" role="marquee" aria-label="Welcome banner"><span><span>★ <b>WELCOME TO MY HOMEPAGE!!!</b> ★ Meet <i>Noël</i>, a cat who won't wake up under a tiny tree on your Mac ★ <b>v1.3 is OUT</b> ★ 100% FREE ★ no ads, no spam, just zzz ★ Merry Christmas from XNYu!!! ★&nbsp;</span><span class="dup" aria-hidden="true">★ <b>WELCOME TO MY HOMEPAGE!!!</b> ★ Meet <i>Noël</i>, a cat who won't wake up under a tiny tree on your Mac ★ <b>v1.3 is OUT</b> ★ 100% FREE ★ no ads, no spam, just zzz ★ Merry Christmas from XNYu!!! ★&nbsp;</span></span></div>
+<div class="marq" role="marquee" aria-label="Welcome banner"><span><span>★ <b>WELCOME TO MY HOMEPAGE!!!</b> ★ Meet <i>Noël</i>, a cat who won't wake up under a tiny tree on your Mac ★ <b>v1.4 is OUT</b> ★ 100% FREE ★ no ads, no spam, just zzz ★ Merry Christmas from XNYu!!! ★&nbsp;</span><span class="dup" aria-hidden="true">★ <b>WELCOME TO MY HOMEPAGE!!!</b> ★ Meet <i>Noël</i>, a cat who won't wake up under a tiny tree on your Mac ★ <b>v1.4 is OUT</b> ★ 100% FREE ★ no ads, no spam, just zzz ★ Merry Christmas from XNYu!!! ★&nbsp;</span></span></div>
 
 <main class="page">
 
@@ -289,14 +290,14 @@ img,video{display:block;max-width:100%}
         <h2>Get Noël!</h2>
         <span class="free">FREE!!!</span>
         <br>
-        <a class="btn bigdl" href="https://github.com/XNYu/noel/releases/latest/download/Noel-1.3.dmg">
+        <a class="btn bigdl" href="https://github.com/XNYu/noel/releases/download/v1.4/Noel-1.4.dmg">
           <svg class="ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" fill="#fff" stroke="#000"/><rect x="5" y="3" width="11" height="7" fill="#808080" stroke="#000"/><rect x="12" y="4" width="3" height="5" fill="#fff"/><rect x="5" y="13" width="14" height="8" fill="#000080"/></svg>DOWNLOAD NOW!
-          <small>Noel-1.3.dmg &middot; .DMG - 49 KB... err MB</small>
+          <small>Noel-1.4.dmg &middot; .DMG - 49 KB... err MB</small>
         </a>
-        <p class="req"><b>macOS 14+</b> &middot; <b>Apple silicon</b> &middot; v1.3</p>
+        <p class="req"><b>macOS 14+</b> &middot; <b>Apple silicon</b> &middot; v1.4</p>
         <ul class="facts">
           <li><svg class="gif spin slow" viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g stroke="#ffff00" stroke-width="2" stroke-linecap="round"><path d="M0-10v20M-10 0h20M-7-7l14 14M7-7L-7 7"/><path d="M0-10l-3 3M0-10l3 3M0 10l-3-3M0 10l3-3M-10 0l3-3M-10 0l3 3M10 0l-3-3M10 0l-3 3" /></g></svg> Tap the cat. She yawns. Zzz.</li>
-          <li><svg class="gif spin slow" viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g stroke="#00ffff" stroke-width="2" stroke-linecap="round"><path d="M0-10v20M-10 0h20M-7-7l14 14M7-7L-7 7"/><path d="M0-10l-3 3M0-10l3 3M0 10l-3-3M0 10l3-3M-10 0l3-3M-10 0l3 3M10 0l-3-3M10 0l-3 3" /></g></svg> 4 coats, 15 gifts, real snow</li>
+          <li><svg class="gif spin slow" viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g stroke="#00ffff" stroke-width="2" stroke-linecap="round"><path d="M0-10v20M-10 0h20M-7-7l14 14M7-7L-7 7"/><path d="M0-10l-3 3M0-10l3 3M0 10l-3-3M0 10l3-3M-10 0l3-3M-10 0l3 3M10 0l-3-3M10 0l-3 3" /></g></svg> 5 coats, 15 gifts, real snow</li>
           <li><svg class="gif spin slow" viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g stroke="#ff00ff" stroke-width="2" stroke-linecap="round"><path d="M0-10v20M-10 0h20M-7-7l14 14M7-7L-7 7"/><path d="M0-10l-3 3M0-10l3 3M0 10l-3-3M0 10l3-3M-10 0l3-3M-10 0l3 3M10 0l-3-3M10 0l-3 3" /></g></svg> Drag to spin the tree</li>
         </ul>
       </div>
@@ -310,7 +311,7 @@ img,video{display:block;max-width:100%}
     <div class="row r-cat">
       <div class="tv">
         <video src="/img/cat.mp4" poster="/img/cat-poster.webp" width="640" height="420" muted autoplay loop playsinline aria-label="The ginger cat yawning, from the real app"></video>
-        <span class="lbl">NOËL-CAM 1.3</span>
+        <span class="lbl">NOËL-CAM 1.4</span>
       </div>
       <ol class="steps">
         <li><span class="n">1</span><span style="color:#ffff00">*tap*</span></li>
@@ -329,6 +330,7 @@ img,video{display:block;max-width:100%}
       <figure class="coat"><img src="/img/coat1.webp" width="480" height="300" alt="Calico cat, asleep" loading="lazy"><figcaption>Calico</figcaption></figure>
       <figure class="coat"><img src="/img/coat2.webp" width="480" height="300" alt="Black cat, asleep" loading="lazy"><figcaption>Black</figcaption></figure>
       <figure class="coat"><img src="/img/coat3.webp" width="480" height="300" alt="Tuxedo cat, asleep" loading="lazy"><figcaption>Tuxedo</figcaption></figure>
+      <figure class="coat"><img src="/img/coat4.webp" width="480" height="300" alt="Sleeping brown tabby with a white blaze and paws" loading="lazy"><figcaption>Brown Tabby &amp; White</figcaption></figure>
     </div>
   </section>
 
@@ -378,7 +380,7 @@ img,video{display:block;max-width:100%}
 
   <section class="cell final">
     <h2 class="comic" style="margin:0;color:#ffff00;font-size:clamp(24px,4.4vw,34px);text-shadow:2px 2px 0 #ff0000"><svg class="gif spin" viewBox="-12 -12 24 24" width="26" height="26" aria-hidden="true"><path fill="#ffff00" stroke="#000" stroke-width=".8" d="M0-11l3 7.5 8 .6-6.1 5.1 1.9 7.8L0 5.8-6.8 10l1.9-7.8L-11-3.1l8-.6z"/></svg> Take her home! <svg class="gif spin" viewBox="-12 -12 24 24" width="26" height="26" aria-hidden="true"><path fill="#ffff00" stroke="#000" stroke-width=".8" d="M0-11l3 7.5 8 .6-6.1 5.1 1.9 7.8L0 5.8-6.8 10l1.9-7.8L-11-3.1l8-.6z"/></svg></h2>
-    <a class="btn bigdl" href="https://github.com/XNYu/noel/releases/latest/download/Noel-1.3.dmg">DOWNLOAD Noel-1.3.dmg<small>free &middot; macOS 14+ &middot; Apple silicon</small></a>
+    <a class="btn bigdl" href="https://github.com/XNYu/noel/releases/download/v1.4/Noel-1.4.dmg">DOWNLOAD Noel-1.4.dmg<small>free &middot; macOS 14+ &middot; Apple silicon</small></a>
     <div class="gk"><b>Mac says it can't open it?</b> No worries!<br><kbd>System Settings</kbd> &rarr; <kbd>Privacy &amp; Security</kbd> &rarr; <kbd>Open Anyway</kbd></div>
     <div class="guest">
       <a class="btn" href="https://github.com/XNYu/noel">&#9998; Sign my Guestbook!</a>
@@ -391,7 +393,7 @@ img,video{display:block;max-width:100%}
     <small>[ <a href="#coats" style="color:#0ff">random</a> | <a href="#top" style="color:#0ff">list sites</a> ]</small>
   </nav>
 
-  <p class="foot">Made with love (and catnip) by <a href="https://github.com/XNYu/noel">XNYu</a> &middot; Noël v1.3<br>
+  <p class="foot">Made with love (and catnip) by <a href="https://github.com/XNYu/noel">XNYu</a> &middot; Noël v1.4<br>
   <span class="blink" style="color:#ff0">*</span> Thanks for stopping by!! <span class="blink" style="color:#ff0">*</span></p>
 </main>
 

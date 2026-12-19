@@ -276,9 +276,9 @@ try{
   if(stored) ideas=decode(stored);
   $("saved").textContent=stored?"已读取本地进度":"手动跟踪 · 仅保存在当前浏览器";
 }catch{ $("saved").textContent="本地进度不可读，请使用导入和导出"; }
-const art=["@tree0@","@tree1@","@tree2@","@tree3@"];
-const heads=["@face0@","@face1@","@face2@","@face3@"];
-const names=["橘猫","三花猫","黑猫","奶牛猫"];
+const art=["@tree0@","@tree1@","@tree2@","@tree3@","@tree4@"];
+const heads=["@face0@","@face1@","@face2@","@face3@","@face4@"];
+const names=["橘猫","三花猫","黑猫","奶牛猫","棕虎斑加白"];
 function preview(i){
   $("model").src=art[i];$("model").alt="圣诞树下熟睡的"+names[i];
   $("caption").textContent=names[i]+" · 慵懒傲娇型";

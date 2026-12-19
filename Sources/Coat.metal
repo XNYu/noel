@@ -1,5 +1,5 @@
 // Raw values follow Coat.swift. As in forms.py, the five cel stops are sRGB.
-enum CoatStyle { Orange, Calico, Black, Tuxedo };
+enum CoatStyle { Orange, Calico, Black, Tuxedo, BrownTabby };
 constant float3 porcelain[] = {
     float3(157,103,89), float3(193,145,119), float3(226,190,157),
     float3(251,227,193), float3(255,244,220)
